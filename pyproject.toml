@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indic-captions"
+version = "1.0.0"
+description = "Free local captions for Hindi, Punjabi and English creators — no API key, no cloud"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["captions", "subtitles", "hindi", "punjabi", "whisper", "ffmpeg", "reels", "shorts"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.optional-dependencies]
+transcribe = ["faster-whisper>=1.0"]
+
+[project.scripts]
+indic-captions = "indic_captions.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
